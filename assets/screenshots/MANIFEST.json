@@ -1,0 +1,145 @@
+{
+  "recoveredAt": "2026-12-17T10:36:52.475Z",
+  "sourceDirectory": "C:/Users/dolas/OneDrive/Pictures/Screenshots 1",
+  "screenshots": [
+    {
+      "file": "v0.9-01-learning-home.png",
+      "originalFile": "Screenshot (1).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (1).png",
+      "version": "v0.9",
+      "view": "Learning home",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 736082,
+      "sha256": "cedb92ec5a444497d8e443c02e2fad8bfa2fbd331d9726cb3c06d11a12a7b6b0",
+      "mtime": "2026-12-17T10:20:22.629Z"
+    },
+    {
+      "file": "v0.9-02-network-lab.png",
+      "originalFile": "Screenshot (2).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (2).png",
+      "version": "v0.9",
+      "view": "Network Lab",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 789942,
+      "sha256": "597edad1bc01b4ce9de3b6b81344518bba0ddd5c6d542c340537c0b78272b2af",
+      "mtime": "2026-12-17T10:20:33.488Z"
+    },
+    {
+      "file": "v0.9-03-engineering-studio.png",
+      "originalFile": "Screenshot (3).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (3).png",
+      "version": "v0.9",
+      "view": "Engineering Studio (Packet Inspector tab)",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 681378,
+      "sha256": "45042333e02b3948872c9e4476206ff9213a0ead7e7827a190f7b2b4ba68974f",
+      "mtime": "2026-12-17T10:20:37.392Z"
+    },
+    {
+      "file": "v0.9-04-missions.png",
+      "originalFile": "Screenshot (4).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (4).png",
+      "version": "v0.9",
+      "view": "Mission Control",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 813611,
+      "sha256": "040cf2c3f03cef4997372e65f37c67218bd8e89c665fc897456ed7250d8ae3b8",
+      "mtime": "2026-12-17T10:20:40.841Z"
+    },
+    {
+      "file": "v0.9-05-advanced-lab.png",
+      "originalFile": "Screenshot (5).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (5).png",
+      "version": "v0.9",
+      "view": "Advanced Network Engineering Lab",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 711091,
+      "sha256": "b7aed3ce9b5b9104953ba52f1a70e2ab3e38bbfa874ae441d5dda11a93f8bbed",
+      "mtime": "2026-12-17T10:20:43.557Z"
+    },
+    {
+      "file": "v0.9-06-systems-lab.png",
+      "originalFile": "Screenshot (6).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (6).png",
+      "version": "v0.9",
+      "view": "Advanced Systems & Research Lab",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 746109,
+      "sha256": "23b78c3a82c2702411eb56f7c2e2d2ac86d15064a45273c8b1d68920516a31c4",
+      "mtime": "2026-12-17T10:20:46.347Z"
+    },
+    {
+      "file": "v0.9-07-skill-check.png",
+      "originalFile": "Screenshot (7).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (7).png",
+      "version": "v0.9",
+      "view": "Skill Check",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 755032,
+      "sha256": "245998ab3153e18fae8abd7de914a554b970d81e364ab0422bc675da0d716a8f",
+      "mtime": "2026-12-17T10:20:49.127Z"
+    },
+    {
+      "file": "v0.9-08-starter-challenge.png",
+      "originalFile": "Screenshot (8).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (8).png",
+      "version": "v0.9",
+      "view": "Starter Challenge",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 743300,
+      "sha256": "7612e2c76ffea182bb42e82701a721d4b19a9eceb39141d5f3d23daaa9eab372",
+      "mtime": "2026-12-17T10:20:52.861Z"
+    },
+    {
+      "file": "v0.9-09-faculty-sign-in.png",
+      "originalFile": "Screenshot (9).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (9).png",
+      "version": "v0.9",
+      "view": "Faculty sign in modal",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 448772,
+      "sha256": "5451d1f909b73b1c75fbbd38ca125d5bf414a8eaf9d0f8513626e68b1b446e99",
+      "mtime": "2026-12-17T10:20:57.096Z"
+    },
+    {
+      "file": "v1.0-10-user-manual.png",
+      "originalFile": "Screenshot (10).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (10).png",
+      "version": "v1.0",
+      "view": "User manual",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 792474,
+      "sha256": "0a1d032c2eec0c452c3a0c8cecd6b40aefcbf78b44b457fa23afe2e59322c580",
+      "mtime": "2026-12-17T10:21:22.920Z"
+    },
+    {
+      "file": "v1.0-11-about-silknet.png",
+      "originalFile": "Screenshot (11).png",
+      "originalPath": "C:\\Users\\dolas\\OneDrive\\Pictures\\Screenshots 1\\Screenshot (11).png",
+      "version": "v1.0",
+      "view": "About SILKNET",
+      "width": 1920,
+      "height": 1080,
+      "bytes": 896116,
+      "sha256": "4159f2e74da5b55bcd470ab0c3715f7f35f5f599f782555ca98d9853a31afeb2",
+      "mtime": "2026-12-17T10:21:25.728Z"
+    }
+  ],
+  "excluded": [
+    {
+      "originalFile": "Screenshot (403).png",
+      "reason": "PeopleSpark timesheet screenshot (unrelated to SILKNET), 10:07 local, 2026-12-17",
+      "action": "excluded from SILKNET asset inventory"
+    }
+  ]
+}

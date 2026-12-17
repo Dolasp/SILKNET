@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="SILKNET — interactive network resilience simulator. Build networks, inject failures, and test automatic rerouting.">
+<meta name="theme-color" content="#080d18">
+<title>SILKNET — Network Resilience Lab</title>
+<style>
+:root{--bg:#080d18;--panel:#101a2a;--panel2:#0c1422;--line:#20334b;--text:#e8f1ff;--muted:#91a4bd;--cyan:#56d9e8;--green:#49e0a2;--amber:#ffc66d;--red:#ff647c;--blue:#79a9ff;--shadow:0 16px 45px #0006}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#17314a 0,transparent 50%),var(--bg);color:var(--text);font:14px/1.5 Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif}
+button,input,select{font:inherit}button{cursor:pointer}.app{max-width:1600px;margin:auto;padding:22px}.topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-bottom:20px}.brand{display:flex;align-items:center;gap:12px}.logo{width:42px;height:42px;border:1px solid #3c8395;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,#15384b,#102032);color:var(--cyan);font-size:22px;box-shadow:0 0 25px #56d9e822}.brand h1{font-size:20px;letter-spacing:.18em;margin:0}.brand small{display:block;color:var(--muted);font-size:10px;letter-spacing:.13em}.status{display:flex;align-items:center;gap:8px;color:var(--green);font-size:12px;border:1px solid #285644;background:#0d241f;padding:8px 12px;border-radius:999px}.pulse{width:7px;height:7px;background:var(--green);border-radius:50%;box-shadow:0 0 12px var(--green)}
+.header-actions{display:flex;gap:8px;align-items:center}.btn{border:1px solid var(--line);background:#142238;color:var(--text);padding:9px 13px;border-radius:9px;font-weight:600;transition:.15s}.btn:hover{border-color:#4c829c;transform:translateY(-1px)}.btn.primary{background:linear-gradient(135deg,#176b79,#174d68);border-color:#398b9a}.btn.danger{background:#351a29;border-color:#693344;color:#ffb5c1}.btn.ghost{background:transparent}.btn:disabled{opacity:.4;cursor:not-allowed;transform:none}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 330px;gap:16px}.maincol,.sidecol{min-width:0}.panel{background:linear-gradient(160deg,#111e30,#0d1726);border:1px solid var(--line);border-radius:15px;box-shadow:var(--shadow)}.panel-head{padding:15px 17px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:12px}.panel-head h2{font-size:13px;letter-spacing:.11em;text-transform:uppercase;margin:0}.eyebrow{color:var(--muted);font-size:11px}.canvas-panel{overflow:hidden}.toolbar{display:flex;flex-wrap:wrap;gap:7px;padding:12px 15px;border-bottom:1px solid var(--line);background:#0c1625}.tool{padding:7px 10px;font-size:12px}.tool.active{border-color:var(--cyan);color:var(--cyan);background:#12303a}.canvas-wrap{position:relative;height:520px;background-color:#091321;background-image:linear-gradient(#1d304022 1px,transparent 1px),linear-gradient(90deg,#1d304022 1px,transparent 1px),radial-gradient(ellipse at center,#12263a66,transparent 70%);background-size:28px 28px,28px 28px,auto;overflow:hidden}
+#network{width:100%;height:100%;display:block;touch-action:none}.edge{stroke:#49627d;stroke-width:2.5;opacity:.9}.edge.failed{stroke:var(--red);stroke-dasharray:7 6;opacity:.85}.edge.route{stroke:var(--green);stroke-width:4;filter:drop-shadow(0 0 5px #49e0a288)}.edge.selected{stroke:var(--amber);stroke-width:4}.node circle{fill:#122d43;stroke:#5d8da9;stroke-width:2.3}.node text{fill:#e8f1ff;font-size:11px;font-weight:700;text-anchor:middle;dominant-baseline:middle;pointer-events:none}.node .sub{font-size:8px;fill:#9eb3c9;font-weight:500}.node.failed circle{fill:#3b1b2a;stroke:var(--red)}.node.source circle{stroke:var(--cyan);stroke-width:3}.node.target circle{stroke:var(--amber);stroke-width:3}.node.suspect circle{stroke:var(--red);stroke-dasharray:3 2}.node{cursor:grab}.node:active{cursor:grabbing}.canvas-hint{position:absolute;bottom:12px;left:14px;color:#8197b2;font-size:11px;background:#08111dcc;border:1px solid #263b52;padding:6px 9px;border-radius:7px;pointer-events:none}.legend{display:flex;gap:15px;flex-wrap:wrap;padding:11px 16px;color:var(--muted);font-size:11px;border-top:1px solid var(--line)}.dot{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px}.dot.cyan{background:var(--cyan)}.dot.green{background:var(--green)}.dot.red{background:var(--red)}.dot.amber{background:var(--amber)}
+.sidecol{display:flex;flex-direction:column;gap:14px}.section{padding:15px}.section h3{font-size:12px;text-transform:uppercase;letter-spacing:.1em;margin:0 0 12px}.field{display:flex;flex-direction:column;gap:5px;margin-bottom:11px}.field label{font-size:11px;color:var(--muted)}.field select,.field input{width:100%;background:#091321;color:var(--text);border:1px solid #2a4058;border-radius:8px;padding:9px}.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px}.actions .wide{grid-column:1/-1}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{padding:11px;border-radius:10px;background:#0a1422;border:1px solid #1d3045}.metric .value{font-size:23px;font-weight:750;letter-spacing:-.04em}.metric .label{font-size:10px;color:var(--muted);text-transform:uppercase;letter-spacing:.08em}.metric.good .value{color:var(--green)}.metric.warn .value{color:var(--amber)}.metric.bad .value{color:var(--red)}
+.routebox{background:#0a1422;border:1px solid #20364b;border-radius:10px;padding:11px;font-size:12px;color:#b7c8dc;min-height:57px}.routebox strong{color:var(--green)}.eventlog{max-height:155px;overflow:auto;font-size:11px;color:var(--muted)}.logline{padding:6px 0;border-bottom:1px solid #1b2b3e}.logline b{color:var(--text);font-weight:600}.logline .time{color:#627b96;margin-right:6px}
+.footer{display:flex;justify-content:space-between;gap:12px;color:#7187a1;font-size:10px;padding:16px 2px}.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:#13263a;border:1px solid #3d647c;padding:10px 15px;border-radius:10px;opacity:0;pointer-events:none;transition:.2s;z-index:5;box-shadow:var(--shadow)}.toast.show{opacity:1;transform:translate(-50%,0)}
+.modal-backdrop{position:fixed;inset:0;background:#0009;display:none;place-items:center;padding:20px;z-index:10}.modal-backdrop.open{display:grid}.modal{max-width:480px;width:100%;padding:20px;background:#111e30;border:1px solid #35516d;border-radius:15px;box-shadow:var(--shadow)}.modal h2{margin-top:0}.modal p{color:var(--muted);font-size:13px}.modal .field{margin:14px 0}
+@media(max-width:1000px){.layout{grid-template-columns:1fr}.sidecol{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.sidecol .panel:last-child{grid-column:1/-1}.canvas-wrap{height:480px}}
+@media(max-width:620px){.app{padding:13px}.topbar{align-items:flex-start;flex-wrap:wrap}.header-actions{width:100%}.header-actions .btn{flex:1}.sidecol{display:flex}.canvas-wrap{height:390px}.panel-head{align-items:flex-start;flex-direction:column}.footer{flex-direction:column}.metrics{grid-template-columns:repeat(2,1fr)}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header class="topbar">
+    <div class="brand"><div class="logo">⌘</div><div><h1>SILKNET</h1><small>NETWORK RESILIENCE LAB / MVP 0.1</small></div></div>
+    <div class="header-actions"><div class="status"><span class="pulse"></span> SIMULATION LOCAL</div><button class="btn ghost" id="resetBtn">Reset lab</button><button class="btn primary" id="exportBtn">Export report ↓</button></div>
+  </header>
+  <div class="layout">
+    <main class="maincol">
+      <section class="panel canvas-panel">
+        <div class="panel-head"><div><h2>Network topology</h2><div class="eyebrow">Build connections, drag nodes, and test resilience</div></div><div class="eyebrow" id="topologyCount">8 nodes · 10 links</div></div>
+        <div class="toolbar">
+          <button class="btn tool active" data-tool="select">↖ Select / move</button>
+          <button class="btn tool" data-tool="node">＋ Add node</button>
+          <button class="btn tool" data-tool="link">⌁ Connect nodes</button>
+          <button class="btn tool" data-tool="delete">− Remove</button>
+          <button class="btn tool" id="autoLayoutBtn">Auto layout</button>
+        </div>
+        <div class="canvas-wrap" id="canvasWrap">
+          <svg id="network" viewBox="0 0 900 520" role="img" aria-label="Interactive network topology editor">
+            <defs><filter id="glow"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+            <g id="edges"></g><g id="nodes"></g>
+          </svg>
+          <div class="canvas-hint" id="hint">Select / move · Drag nodes to arrange your network</div>
+        </div>
+        <div class="legend"><span><i class="dot cyan"></i>Source</span><span><i class="dot amber"></i>Destination</span><span><i class="dot green"></i>Active route</span><span><i class="dot red"></i>Failed / suspicious</span></div>
+      </section>
+      <div class="footer"><span>SIMULATION ONLY · No real networks or external systems are contacted.</span><span> SILKNET LAB / BUILD 0.1.0</span></div>
+    </main>
+    <aside class="sidecol">
+      <section class="panel section">
+        <h3>Simulation controls</h3>
+        <div class="field"><label for="scenario">Failure scenario</label><select id="scenario"><option value="link">Link failure</option><option value="node">Node failure</option><option value="congestion">Congestion / packet loss</option><option value="suspicious">Suspicious node</option><option value="cloud">Shared dependency outage</option></select></div>
+        <div class="field"><label for="target">Target element</label><select id="target"></select></div>
+        <div class="actions">
+          <button class="btn danger wide" id="injectBtn">Inject failure</button>
+          <button class="btn" id="rerouteBtn">Auto-reroute</button>
+          <button class="btn" id="recoverBtn">Recover all</button>
+        </div>
+        <div style="height:12px"></div>
+        <div class="field"><label for="source">Traffic source</label><select id="source"></select></div>
+        <div class="field"><label for="destination">Traffic destination</label><select id="destination"></select></div>
+        <button class="btn primary" id="traceBtn" style="width:100%">Find route</button>
+      </section>
+      <section class="panel section">
+        <h3>Live network metrics</h3>
+        <div class="metrics">
+          <div class="metric good" id="availabilityMetric"><div class="value" id="availability">100%</div><div class="label">Reachability</div></div>
+          <div class="metric" id="deliveryMetric"><div class="value" id="delivery">100%</div><div class="label">Delivery estimate</div></div>
+          <div class="metric"><div class="value" id="nodesMetric">8</div><div class="label">Active nodes</div></div>
+          <div class="metric"><div class="value" id="linksMetric">10</div><div class="label">Active links</div></div>
+          <div class="metric"><div class="value" id="pathMetric">—</div><div class="label">Route hops</div></div>
+          <div class="metric"><div class="value" id="recoveryMetric">—</div><div class="label">Recovery time</div></div>
+        </div>
+      </section>
+      <section class="panel section">
+        <h3>Route analysis</h3>
+        <div class="routebox" id="routeBox">Choose a source and destination, then select <strong>Find route</strong>.</div>
+        <div style="height:12px"></div>
+        <h3>Event log</h3>
+        <div class="eventlog" id="eventLog"><div class="logline"><span class="time">BOOT</span><b>Lab initialized.</b> Default topology loaded.</div></div>
+      </section>
+    </aside>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+<div class="modal-backdrop" id="nodeModal"><div class="modal"><h2>Add network node</h2><p>Give this node a label and role. Nodes represent simulated network devices or services.</p><div class="field"><label for="nodeName">Node name</label><input id="nodeName" maxlength="18" placeholder="e.g. Edge router"></div><div class="field"><label for="nodeRole">Role</label><select id="nodeRole"><option>Router</option><option>Server</option><option>Cloud</option><option>Gateway</option><option>Service</option></select></div><div class="row"><button class="btn" id="cancelNode">Cancel</button><button class="btn primary" id="confirmNode">Add node</button></div></div></div>
+<script>
+(() => {
+const $ = id => document.getElementById(id);
+const svgNS = 'http://www.w3.org/2000/svg';
+const defaultNodes = [
+ {id:'n1',name:'CORE',role:'Gateway',x:450,y:72},{id:'n2',name:'EDGE-A',role:'Router',x:260,y:160},
+ {id:'n3',name:'EDGE-B',role:'Router',x:640,y:160},{id:'n4',name:'CLOUD',role:'Cloud',x:450,y:245},
+ {id:'n5',name:'BANK',role:'Server',x:220,y:365},{id:'n6',name:'HEALTH',role:'Server',x:450,y:420},
+ {id:'n7',name:'AIRPORT',role:'Service',x:680,y:365},{id:'n8',name:'ISP-2',role:'Gateway',x:450,y:160}
+];
+const defaultEdges = [['n1','n2'],['n1','n3'],['n1','n8'],['n2','n4'],['n3','n4'],['n8','n4'],['n2','n5'],['n4','n6'],['n3','n7'],['n8','n6'],['n4','n5'],['n4','n7']];
+let nodes=[], edges=[], failures=new Map(), tool='select', selectedNode=null, drag=null, linkStart=null, pendingNodePos=null, lastRecovery=null, activeRoute=[], lastRoute=null, nextId=9;
+const svg=$('network');
+function clone(v){return JSON.parse(JSON.stringify(v))}
+function init(){nodes=clone(defaultNodes);edges=defaultEdges.map(([a,b])=>({a,b,failed:false,loss:0}));failures.clear();activeRoute=[];lastRoute=null;lastRecovery=null;nextId=9;tool='select';setTool('select');log('Topology reset','12 nodes and 12 links are ready.');refreshAll()}
+function log(title,detail){const d=document.createElement('div');d.className='logline';const t=new Date().toLocaleTimeString([],{hour:'2-digit',minute:'2-digit',second:'2-digit'});d.innerHTML=`<span class="time">${t}</span><b>${escapeHtml(title)}.</b> ${escapeHtml(detail)}`;$('eventLog').prepend(d)}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toast(msg){const el=$('toast');el.textContent=msg;el.classList.add('show');setTimeout(()=>el.classList.remove('show'),2200)}
+function nodeById(id){return nodes.find(n=>n.id===id)}
+function isNodeDown(id){const t=failures.get(id)?.type;return t==='node'||t==='suspicious'}
+function isEdgeDown(e){return e.failed||isNodeDown(e.a)||isNodeDown(e.b)||e.loss>=80}
+function neighbors(id){const out=[];edges.forEach((e,i)=>{if(isEdgeDown(e))return;if(e.a===id)out.push({id:e.b,edge:i});if(e.b===id)out.push({id:e.a,edge:i})});return out}
+function bfs(start,end){if(!nodeById(start)||!nodeById(end)||isNodeDown(start)||isNodeDown(end))return null;const q=[start],prev=new Map([[start,null]]);while(q.length){const u=q.shift();if(u===end)break;for(const v of neighbors(u)){if(!prev.has(v.id)){prev.set(v.id,{from:u,edge:v.edge});q.push(v.id)}}}if(!prev.has(end))return null;const path=[end],edgeIds=[];let cur=end;while(cur!==start){const p=prev.get(cur);edgeIds.push(p.edge);cur=p.from;path.push(cur)}return {nodes:path.reverse(),edges:edgeIds.reverse()}}
+function reachableCount(){const active=nodes.filter(n=>!isNodeDown(n.id));if(!active.length)return 0;const seen=new Set([active[0].id]),q=[active[0].id];while(q.length){for(const n of neighbors(q.shift()))if(!seen.has(n.id)){seen.add(n.id);q.push(n.id)}}return seen.size}
+function draw(){
+ const eg=$('edges'),ng=$('nodes');eg.innerHTML='';ng.innerHTML='';
+ edges.forEach((e,i)=>{const a=nodeById(e.a),b=nodeById(e.b);if(!a||!b)return;const line=document.createElementNS(svgNS,'line');line.setAttribute('x1',a.x);line.setAttribute('y1',a.y);line.setAttribute('x2',b.x);line.setAttribute('y2',b.y);let cls='edge';if(isEdgeDown(e))cls+=' failed';if(activeRoute.includes(i)&&!isEdgeDown(e))cls+=' route';if(selectedNode&&(e.a===selectedNode||e.b===selectedNode))cls+=' selected';line.setAttribute('class',cls);line.dataset.index=i;eg.appendChild(line)});
+ nodes.forEach(n=>{const g=document.createElementNS(svgNS,'g');let cls='node';if(isNodeDown(n.id))cls+=' failed';if(n.id===$('source').value)cls+=' source';if(n.id===$('destination').value)cls+=' target';if(failures.get(n.id)?.type==='suspicious')cls+=' suspect';g.setAttribute('class',cls);g.setAttribute('transform',`translate(${n.x},${n.y})`);g.dataset.id=n.id;const c=document.createElementNS(svgNS,'circle');c.setAttribute('r','22');g.appendChild(c);const label=document.createElementNS(svgNS,'text');label.setAttribute('y','-2');label.textContent=n.name.length>9?n.name.slice(0,9):n.name;g.appendChild(label);const sub=document.createElementNS(svgNS,'text');sub.setAttribute('class','sub');sub.setAttribute('y','10');sub.textContent=n.role.toUpperCase();g.appendChild(sub);ng.appendChild(g)});
+ $('topologyCount').textContent=`${nodes.length} nodes · ${edges.length} links`;updateMetrics();
+}
+function refreshSelects(){const fill=(id,selected)=>{const el=$(id),old=el.value||selected;el.innerHTML=nodes.map(n=>`<option value="${n.id}">${escapeHtml(n.name)} (${n.id})</option>`).join('');if(nodes.some(n=>n.id===old))el.value=old};fill('source','n5');fill('destination','n7');const target=$('target');const scenario=$('scenario').value;target.innerHTML=((scenario==='link'||scenario==='congestion')?edges.map((e,i)=>({value:String(i),label:`${nodeById(e.a)?.name||e.a} ↔ ${nodeById(e.b)?.name||e.b}`})):nodes.map(n=>({value:n.id,label:`${n.name} (${n.role})`}))).map(o=>`<option value="${o.value}">${escapeHtml(o.label)}</option>`).join('');}
+function updateMetrics(){const active=nodes.filter(n=>!isNodeDown(n.id)).length,links=edges.filter(e=>!isEdgeDown(e)).length,reach=reachableCount(),pct=active?Math.round(reach/active*100):0;const downLinks=edges.filter(e=>isEdgeDown(e)).length;const delivery=Math.max(0,Math.round(pct-(edges.reduce((s,e)=>s+(e.loss||0),0)/Math.max(1,edges.length))*0.35));$('availability').textContent=pct+'%';$('delivery').textContent=delivery+'%';$('nodesMetric').textContent=active+'/'+nodes.length;$('linksMetric').textContent=links+'/'+edges.length;$('pathMetric').textContent=lastRoute?Math.max(0,lastRoute.nodes.length-1):'—';$('recoveryMetric').textContent=lastRecovery===null?'—':lastRecovery+' ms';$('availabilityMetric').className='metric '+(pct>=90?'good':pct>=60?'warn':'bad');$('deliveryMetric').className='metric '+(delivery>=90?'good':delivery>=60?'warn':'bad')}
+function refreshAll(){refreshSelects();draw()}
+function setTool(t){tool=t;document.querySelectorAll('[data-tool]').forEach(b=>b.classList.toggle('active',b.dataset.tool===t));const hints={select:'Select / move · Drag nodes to arrange your network',node:'Add node · Click an empty area on the network',link:'Connect nodes · Click two nodes to create a link',delete:'Remove · Click a node or connection to remove it'};$('hint').textContent=hints[t]}
+function screenPoint(evt){const p=svg.createSVGPoint();p.x=evt.clientX;p.y=evt.clientY;const m=svg.getScreenCTM().inverse();const q=p.matrixTransform(m);return {x:Math.max(28,Math.min(872,q.x)),y:Math.max(28,Math.min(492,q.y))}}
+function addEdge(a,b){if(a===b||edges.some(e=>(e.a===a&&e.b===b)||(e.a===b&&e.b===a))){toast('Connection already exists or is invalid.');return}edges.push({a,b,failed:false,loss:0});log('Link added',`${nodeById(a).name} connected to ${nodeById(b).name}`);refreshAll()}
+function nodeClick(id){if(tool==='link'){if(!linkStart){linkStart=id;selectedNode=id;toast('Now select a second node.');draw()}else{addEdge(linkStart,id);linkStart=null;selectedNode=null}}else if(tool==='delete'){nodes=nodes.filter(n=>n.id!==id);edges=edges.filter(e=>e.a!==id&&e.b!==id);failures.delete(id);refreshAll();log('Node removed',id)}else{selectedNode=id;draw()}}
+$('network').addEventListener('pointerdown',e=>{const g=e.target.closest('.node');if(g){const id=g.dataset.id;if(tool==='select'){const p=screenPoint(e);drag={id,dx:nodeById(id).x-p.x,dy:nodeById(id).y-p.y};svg.setPointerCapture(e.pointerId)}else nodeClick(id);return}const line=e.target.closest('.edge');if(line){const i=Number(line.dataset.index);if(tool==='delete'){const [removed]=edges.splice(i,1);refreshAll();log('Link removed',`${removed.a} ↔ ${removed.b}`)}return}if(tool==='node'){pendingNodePos=screenPoint(e);$('nodeModal').classList.add('open');$('nodeName').focus()}else if(tool==='select'){selectedNode=null;draw()}});
+svg.addEventListener('pointermove',e=>{if(!drag)return;const p=screenPoint(e),n=nodeById(drag.id);if(n){n.x=p.x+drag.dx;n.y=p.y+drag.dy;draw()}});
+svg.addEventListener('pointerup',()=>{drag=null});
+function inject(){const kind=$('scenario').value,target=$('target').value;const start=performance.now();if(kind==='link'){const e=edges[Number(target)];if(!e)return;e.failed=true;log('Link failure injected',`${nodeById(e.a).name} ↔ ${nodeById(e.b).name} is unavailable.`)}else if(kind==='node'){failures.set(target,{type:'node'});log('Node failure injected',`${nodeById(target)?.name||target} is offline.`)}else if(kind==='congestion'){const e=edges[Number(target)]||edges[0];if(!e)return;e.loss=95;log('Congestion injected',`${e.a} ↔ ${e.b} now has 95% simulated packet loss.`)}else if(kind==='suspicious'){failures.set(target,{type:'suspicious'});log('Suspicious node flagged',`${nodeById(target)?.name||target} is marked untrusted; its links are excluded from routing.`)}else if(kind==='cloud'){const cloud=nodes.filter(n=>n.role==='Cloud');if(!cloud.length){toast('Add a node with Cloud role first.');return}cloud.forEach(n=>failures.set(n.id,{type:'node'}));log('Shared cloud outage',`${cloud.map(n=>n.name).join(', ')} unavailable. Services relying on this cloud may fail.`)}lastRecovery=null;lastRoute=null;activeRoute=[];draw();const route=bfs($('source').value,$('destination').value);if(route){activeRoute=route.edges;lastRoute=route;log('Alternative route found',route.nodes.map(id=>nodeById(id)?.name||id).join(' → '))}else log('Route unavailable','No working path between selected endpoints.');refreshAll();toast('Scenario injected. Inspect the route and metrics.');}
+function reroute(){const t=performance.now(),r=bfs($('source').value,$('destination').value);lastRecovery=Math.max(1,Math.round(performance.now()-t));lastRoute=r;activeRoute=r?r.edges:[];if(r){log('Rerouting complete',`Path: ${r.nodes.map(id=>nodeById(id)?.name||id).join(' → ')}`);$('routeBox').innerHTML=`<strong>Route available</strong><br>${r.nodes.map(id=>escapeHtml(nodeById(id)?.name||id)).join(' → ')}<br><span style="color:#91a4bd">${r.edges.length} hops · ${lastRecovery} ms calculation time</span>`}else{$('routeBox').innerHTML='<span style="color:#ff8496">No available route.</span><br>Try recovering a node or adding a new connection.';log('Rerouting failed','No valid path found for the selected endpoints.')}draw()}
+function findRoute(){const r=bfs($('source').value,$('destination').value);lastRoute=r;activeRoute=r?r.edges:[];if(r){$('routeBox').innerHTML=`<strong>Route available</strong><br>${r.nodes.map(id=>escapeHtml(nodeById(id)?.name||id)).join(' → ')}<br><span style="color:#91a4bd">${r.edges.length} hops · shortest-hop path</span>`;log('Route calculated',r.nodes.map(id=>nodeById(id)?.name||id).join(' → '))}else{$('routeBox').innerHTML='<span style="color:#ff8496">No available route.</span><br>Network is partitioned or an endpoint is down.';log('No route','Selected endpoints are not connected.')}draw()}
+function recover(){failures.clear();edges.forEach(e=>{e.failed=false;e.loss=0});lastRecovery=null;lastRoute=null;activeRoute=[];log('Network recovered','All simulated failures and congestion were cleared.');$('routeBox').textContent='Failures cleared. Run Find route to inspect connectivity.';refreshAll();toast('All simulated failures recovered.')}
+function exportReport(){const active=nodes.filter(n=>!isNodeDown(n.id)).length,reachable=reachableCount(),report={product:'SILKNET Network Resilience Lab',version:'0.1.0',generatedAt:new Date().toISOString(),notice:'Simulation output only; not a real network measurement.',topology:{nodes,edges},metrics:{activeNodes:active,totalNodes:nodes.length,reachableNodes:reachable,reachabilityPercent:active?Math.round(reachable/active*100):0,activeLinks:edges.filter(e=>!isEdgeDown(e)).length,totalLinks:edges.length,selectedRoute:lastRoute?.nodes||null,recoveryCalculationMs:lastRecovery},events:Array.from($('eventLog').children).map(x=>x.innerText)};const blob=new Blob([JSON.stringify(report,null,2)],{type:'application/json'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='silknet-simulation-report.json';a.click();URL.revokeObjectURL(url);toast('Simulation report exported.')}
+$('scenario').addEventListener('change',()=>{refreshSelects()});$('injectBtn').addEventListener('click',inject);$('rerouteBtn').addEventListener('click',reroute);$('recoverBtn').addEventListener('click',recover);$('traceBtn').addEventListener('click',findRoute);$('source').addEventListener('change',draw);$('destination').addEventListener('change',draw);$('resetBtn').addEventListener('click',init);$('exportBtn').addEventListener('click',exportReport);$('autoLayoutBtn').addEventListener('click',()=>{const cx=450,cy=260,rx=320,ry=190;nodes.forEach((n,i)=>{const a=-Math.PI/2+2*Math.PI*i/nodes.length;n.x=cx+rx*Math.cos(a);n.y=cy+ry*Math.sin(a)});draw();log('Auto layout applied','Nodes arranged around a radial topology.')});
+document.querySelectorAll('[data-tool]').forEach(b=>b.addEventListener('click',()=>{linkStart=null;setTool(b.dataset.tool)}));
+$('cancelNode').addEventListener('click',()=>$('nodeModal').classList.remove('open'));
+$('confirmNode').addEventListener('click',()=>{const name=$('nodeName').value.trim()||`NODE-${nextId}`,role=$('nodeRole').value;if(nodes.length>=30){toast('MVP limit: 30 nodes.');return}const id='n'+nextId++;nodes.push({id,name,role,x:pendingNodePos?.x||450,y:pendingNodePos?.y||260});$('nodeModal').classList.remove('open');$('nodeName').value='';refreshAll();log('Node created',`${name} (${role})`);toast('Node added. Select Connect nodes to link it.')});
+$('nodeModal').addEventListener('click',e=>{if(e.target===$('nodeModal'))$('nodeModal').classList.remove('open')});
+init();
+})();
+</script>
+</body>
+</html>
